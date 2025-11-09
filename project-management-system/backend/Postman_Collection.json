@@ -1,0 +1,624 @@
+{
+  "info": {
+    "name": "Project Management System API",
+    "description": "Complete API collection for Project Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refresh_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Google OAuth Login",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"GOOGLE_ID_TOKEN_HERE\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/google/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "google", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"refresh\": \"{{refresh_token}}\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/token/refresh/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "token", "refresh", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Current User",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/auth/user/",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "user", ""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "List Projects",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/?page=1&page_size=50",
+              "host": ["{{base_url}}"],
+              "path": ["projects", ""],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "page_size",
+                  "value": "50"
+                },
+                {
+                  "key": "status",
+                  "value": "Active",
+                  "disabled": true
+                },
+                {
+                  "key": "priority",
+                  "value": "High",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_code\": \"PRJ-2024-006\",\n  \"project_name\": \"New Project\",\n  \"description\": \"Project description\",\n  \"start_date\": \"2024-11-01\",\n  \"end_date\": \"2024-12-31\",\n  \"status\": \"Planning\",\n  \"priority\": \"High\",\n  \"budget\": 500000.00,\n  \"client_name\": \"Client Name\",\n  \"parent_project\": null,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/projects/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/1/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Project",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project_code\": \"PRJ-2024-001\",\n  \"project_name\": \"Updated Project Name\",\n  \"status\": \"Active\",\n  \"priority\": \"Critical\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/projects/1/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Project",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/1/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project Tree",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/tree/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", "tree", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project Assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/1/assignments/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", "1", "assignments", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Project Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/projects/1/tasks/",
+              "host": ["{{base_url}}"],
+              "path": ["projects", "1", "tasks", ""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "List Tasks",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/?page=1",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", ""],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "project",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "assigned_to",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Task",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"task_code\": \"TSK-031\",\n  \"task_name\": \"New Task\",\n  \"description\": \"Task description\",\n  \"project\": 1,\n  \"assigned_to\": 2,\n  \"parent_task\": null,\n  \"priority\": \"High\",\n  \"status\": \"To Do\",\n  \"start_date\": \"2024-11-10\",\n  \"due_date\": \"2024-11-30\",\n  \"estimated_hours\": 40.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/1/",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Task",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"In Progress\",\n  \"actual_hours\": 10.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/tasks/1/",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Task",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/1/",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Task Dependencies",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/dependencies/?project=1",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "dependencies", ""],
+              "query": [
+                {
+                  "key": "project",
+                  "value": "1"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Complete Task",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/tasks/1/complete/",
+              "host": ["{{base_url}}"],
+              "path": ["tasks", "1", "complete", ""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Team Members",
+      "item": [
+        {
+          "name": "List Team Members",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team-members/",
+              "host": ["{{base_url}}"],
+              "path": ["team-members", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Team Member",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employee_code\": \"EMP016\",\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Wilson\",\n  \"email\": \"jane.wilson@company.com\",\n  \"phone\": \"+1-555-0116\",\n  \"designation\": \"Software Engineer\",\n  \"department\": \"Engineering\",\n  \"skills\": \"Python, Django, React, PostgreSQL\",\n  \"date_of_joining\": \"2024-11-01\",\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/team-members/",
+              "host": ["{{base_url}}"],
+              "path": ["team-members", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Team Member Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team-members/1/",
+              "host": ["{{base_url}}"],
+              "path": ["team-members", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Team Member",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"designation\": \"Senior Software Engineer\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/team-members/1/",
+              "host": ["{{base_url}}"],
+              "path": ["team-members", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Team Member",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/team-members/1/",
+              "host": ["{{base_url}}"],
+              "path": ["team-members", "1", ""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Assignments",
+      "item": [
+        {
+          "name": "List Assignments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/assignments/",
+              "host": ["{{base_url}}"],
+              "path": ["assignments", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Create Assignment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"project\": 1,\n  \"team_member\": 5,\n  \"role\": \"Developer\",\n  \"assigned_date\": \"2024-11-10\",\n  \"allocation_percentage\": 75.00,\n  \"is_active\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/assignments/",
+              "host": ["{{base_url}}"],
+              "path": ["assignments", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Assignment Detail",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/assignments/1/",
+              "host": ["{{base_url}}"],
+              "path": ["assignments", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Update Assignment",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"allocation_percentage\": 50.00\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/assignments/1/",
+              "host": ["{{base_url}}"],
+              "path": ["assignments", "1", ""]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Delete Assignment",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/assignments/1/",
+              "host": ["{{base_url}}"],
+              "path": ["assignments", "1", ""]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "Task Details View",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/task-details/?limit=100&offset=0",
+          "host": ["{{base_url}}"],
+          "path": ["task-details", ""],
+          "query": [
+            {
+              "key": "limit",
+              "value": "100"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            },
+            {
+              "key": "project_id",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "status",
+              "value": "",
+              "disabled": true
+            },
+            {
+              "key": "search",
+              "value": "",
+              "disabled": true
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Dashboard Stats",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/dashboard/stats/",
+          "host": ["{{base_url}}"],
+          "path": ["dashboard", "stats", ""]
+        }
+      },
+      "response": []
+    }
+  ]
+}
